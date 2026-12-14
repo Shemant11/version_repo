@@ -10,17 +10,17 @@ Comments, docstrings and formatting changes do NOT change the logic hash.
 # CONFIG (changes here change results, so they count as version triggers)
 # ---------------------------------------------------------------------------
 TAX_RATE = 0.18            # applied on top of gross revenue
-CORRECTION_FACTOR = 1.2    # flow-correction factor, like a meter calibration
+CORRECTION_FACTOR = 1.25   # flow-correction factor raised after meter recalibration
 
 # ---------------------------------------------------------------------------
 # CALCULATIONS
 # ---------------------------------------------------------------------------
-
+# IT IS THE CALCULATION SECTION
 def gross_revenue(quantity, unit_price):
     """Gross revenue before correction and tax."""
     return quantity * unit_price
 
-
+# this is the corrected calculation version
 def corrected_revenue(quantity, unit_price):
     """Revenue after applying the flow correction factor."""
     return quantity * unit_price * CORRECTION_FACTOR
